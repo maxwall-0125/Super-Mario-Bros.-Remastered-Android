@@ -1,11 +1,11 @@
-# SMB1R Android Port — v29 (Retroid Pocket Duo Lite)
+# SMB1R Android Port — v29 (Retroid Pocket Duo Lite / KONKR Pocket Block)
 
 **Tag:** `v29` (`4b58c89`)  
 **Asset:** `smb1r-android-v29.apk` (signed release, arm64-v8a)  
 **Size:** 131,256,436 bytes  
 **SHA-256:** `9750ec2da353de5b231846da0430b1e242de108938a448e56f9b3dad4ce583f6`
 
-非官方 Android 移植版，基于 [JHDev2006/Super-Mario-Bros.-Remastered-Public](https://github.com/JHDev2006/Super-Mario-Bros.-Remastered-Public)（基础提交 `7fe1ff7`），面向 **Retroid Pocket Duo Lite**（Android 15，arm64-v8a）。本版本是累计更新至 v29 的发布包。
+非官方 Android 移植版，基于 [JHDev2006/Super-Mario-Bros.-Remastered-Public](https://github.com/JHDev2006/Super-Mario-Bros.-Remastered-Public)（基础提交 `7fe1ff7`），面向 **Retroid Pocket Duo Lite**（Android 15，arm64-v8a），并已在 **KONKR Pocket Block（KPB）**（Android 12，MediaTek MT8786V/CU，arm64-v8a，960×720）上实测可正常运行。本版本是累计更新至 v29 的发布包。
 
 ## 更新内容
 
@@ -36,16 +36,17 @@ Android/移动端启用专门的触屏关卡编辑器界面，桌面端的鼠标
 1. 下载 `smb1r-android-v29.apk` 并安装到掌机；如系统提示，请允许文件管理器“安装未知应用”。覆盖安装 v27 不会清除存档。
 2. 必须自备原版《超级马力欧兄弟》（SMB1）NES ROM；仓库不包含 ROM 或原版任天堂素材。
 3. 首次启动时在 ROM 校验界面点击“选择文件”选取 ROM，或把 `.nes` 放入 `Download`、`/sdcard/roms`、`/sdcard/SMB1R` 等目录后重启应用自动导入。
-4. 后续更换 ROM：进入 **设置 → 数据 → 重新校验 ROM**，现有存档会保留。
-5. 在 **设置 → 视频** 中选择 16:9 分辨率并开启全屏选项，可全屏显示并隐藏系统状态栏。
-6. 默认手柄键位：**A = 返回，B = 确认**。
+4. **ROM 只需首次导入一次**：应用会把 ROM 副本保存到应用私有目录（`baserom.nes`）；之后每次启动和覆盖安装新版本都不需要原 `.nes` 文件，下载目录中的原文件可以删除。只有清除应用数据、卸载重装或手动重新校验 ROM 时，才需要再次提供原版 `.nes`。
+5. 后续更换 ROM：进入 **设置 → 数据 → 重新校验 ROM**，现有存档会保留。
+6. 在 **设置 → 视频** 中选择 16:9 分辨率并开启全屏选项，可全屏显示并隐藏系统状态栏。
+7. 默认手柄键位：**A = 返回，B = 确认**。
 
 ## 已知问题与限制
 
 - **资源包 → 打开文件夹**：资源包位于应用私有目录，其他应用无权访问，Android 上暂时无法直接打开文件管理器。
 - **自定义关卡**：可通过 Level Share Square（LSS）在线浏览和下载关卡；通过复制本地 `.lvl` 文件导入暂不可行。
 - 在掌机上创建新资源包时界面会阻塞约 15～20 秒。
-- 仅在 Retroid Pocket Duo Lite（Android 15）上测试过，其他 Android 设备未经测试。
+- 已在 Retroid Pocket Duo Lite（Android 15）和 KONKR Pocket Block（KPB，Android 12，MediaTek MT8786V/CU，960×720）上实测正常；其他 Android 设备未经测试。
 - 清除应用数据或卸载前请自行备份存档；存档、设置和自定义关卡位于应用私有数据目录。
 
 ## 源码与许可
@@ -59,7 +60,7 @@ Android/移动端启用专门的触屏关卡编辑器界面，桌面端的鼠标
 
 ## English summary
 
-Unofficial Android port of Super Mario Bros. Remastered for **Retroid Pocket Duo Lite** (Android 15, arm64-v8a), cumulative through **v29**.
+Unofficial Android port of Super Mario Bros. Remastered for the **Retroid Pocket Duo Lite** (Android 15, arm64-v8a), also tested and working normally on the **KONKR Pocket Block (KPB)** (Android 12, MediaTek MT8786V/CU, arm64-v8a, 960×720), cumulative through **v29**.
 
 Highlights:
 
@@ -68,4 +69,6 @@ Highlights:
 - **v29 locale loading fix**: UI strings are always loaded from the locale files bundled in the APK, so stale `zh_cn.json` copies in old resource packs can no longer override the Chinese UI fixes. Visual/audio contents of resource packs are unaffected.
 - Keeps all v27 and earlier changes: adaptive launcher icon with the question block at ~64% scale, Simplified Chinese first in the language list, A = Back / B = Confirm, resource-pack font fixes, and the touch-rebuilt custom level editor (one-finger drawing, two-finger pan/pinch zoom, persistent shortcuts, and the “More Tools” drawer).
 
-You must provide your own original Super Mario Bros. (SMB1) NES ROM. No ROM or original Nintendo assets are included. Licensed under GNU GPLv3. Not affiliated with or endorsed by Nintendo.
+Tested working on Retroid Pocket Duo Lite (Android 15) and KONKR Pocket Block (KPB, Android 12, MediaTek MT8786V/CU, 960×720); other Android devices are untested.
+
+You must provide your own original Super Mario Bros. (SMB1) NES ROM, and it only needs to be imported once. The app saves a private copy as `baserom.nes`, so later launches and overwriting installs do not need the original `.nes` file — you only need it again after clearing app data, reinstalling, or manually re-verifying the ROM. No ROM or original Nintendo assets are included. Licensed under GNU GPLv3. Not affiliated with or endorsed by Nintendo.

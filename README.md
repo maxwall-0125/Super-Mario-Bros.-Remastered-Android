@@ -40,14 +40,14 @@ This project is not a replacement for the original Super Mario Bros. games. Supe
 - 完全开源
 - 桌面版支持便携模式：在可执行文件目录创建 `portable.txt`
 
-### Android 移植版（Retroid Pocket Duo Lite）
+### Android 移植版（Retroid Pocket Duo Lite / KONKR Pocket Block）
 
-非官方 Android 移植版，针对 **Retroid Pocket Duo Lite**（Android 15，arm64-v8a）制作。目前只在该设备上测试过，其他 Android 设备未经测试。
+非官方 Android 移植版，主要面向 **Retroid Pocket Duo Lite**（Android 15，arm64-v8a）制作；也已在 **KONKR Pocket Block（KPB）**（Android 12，MediaTek MT8786V/CU，arm64-v8a，960×720）上实测可正常运行。其他 Android 设备未经测试。
 
 #### 运行要求
 
-- Retroid Pocket Duo Lite（Android 15）或类似的 arm64-v8a Android 设备（未经测试）。
-- **原版《超级马力欧兄弟》（SMB1）NES ROM**，需自备，仓库不提供。应用会在导入时校验 ROM 哈希，只接受有效的原版 SMB1 NES ROM。
+- Retroid Pocket Duo Lite（Android 15，arm64-v8a）或 KONKR Pocket Block（KPB，Android 12，arm64-v8a，960×720）；其他同架构 Android 设备未经测试。
+- **原版《超级马力欧兄弟》（SMB1）NES ROM**，需自备，仓库不提供。应用会在导入时校验 ROM 哈希，只接受有效的原版 SMB1 NES ROM；只需首次导入一次，之后无需再次提供原文件。
 - 使用 Level Share Square（LSS）在线浏览/下载关卡时需要联网。
 
 #### 安装与首次运行
@@ -57,12 +57,13 @@ This project is not a replacement for the original Super Mario Bros. games. Supe
 3. 启动应用，在 ROM 校验界面选择其一：
    - 点击 **选择文件**，手动选择你的 `.nes` ROM；或
    - 把 `.nes` 文件放到 `Download`、`/sdcard/roms`、`/sdcard/SMB1R` 或应用的外部专属目录 `/storage/emulated/0/Android/data/io.github.maxwall.smb1r/files/`，重启应用即可自动导入。
-4. 之后如需更换 ROM：打开 **设置 → 数据 → 重新校验 ROM**。已有存档会保留。
+4. **ROM 只需首次导入一次**：应用会把 ROM 副本保存到应用私有目录（`baserom.nes`）；之后每次启动和覆盖安装新版本都不需要原 `.nes` 文件，下载目录里的原文件可以删除。只有清除应用数据、卸载重装或手动重新校验 ROM 时，才需要再次提供原版 `.nes`。
+5. 之后如需更换 ROM：打开 **设置 → 数据 → 重新校验 ROM**。已有存档会保留。
 
 #### 操作与显示
 
 - 支持实体手柄，默认键位为 **A = 返回，B = 确认**。
-- 游戏运行在双屏掌机的**上屏单屏**。
+- 在 Retroid Pocket Duo Lite 上，游戏运行在双屏掌机的**上屏单屏**；在 KONKR Pocket Block 单屏设备上也可正常显示。
 - 在 **设置 → 视频** 中选择 16:9 分辨率并开启全屏选项，可获得全屏显示并隐藏系统状态栏。
 - 自定义关卡编辑器已为掌机触屏专门重构，详见下方“自定义关卡编辑器（掌机触屏模式）”。
 
@@ -93,7 +94,7 @@ Android/移动端启用专门的触屏关卡编辑器界面，桌面端的鼠标
 - **资源包 → 打开文件夹** 在 Android 上暂时无法打开系统文件管理器。资源包位于应用私有目录 `/data/user/0/io.github.maxwall.smb1r/files/resource_packs`，其他应用无权访问，系统只会弹出通用“选择应用”窗口。后续计划迁移到应用外部专属目录并直接调用系统 DocumentsUI。
 - **自定义关卡**：联网时可通过 Level Share Square 在线浏览和下载关卡；通过复制本地 `.lvl` 文件导入关卡在 Android 上暂不可行（原因同上，且目前没有文件选择器导入按钮）。
 - 在掌机上创建新资源包时界面会阻塞约 15～20 秒。
-- 仅在 Retroid Pocket Duo Lite（Android 15）上测试过，其他 Android 设备未经测试。
+- 已在 Retroid Pocket Duo Lite（Android 15）和 KONKR Pocket Block（KPB，Android 12，MediaTek MT8786V/CU，960×720）上实测正常；其他 Android 设备未经测试。
 - 清除应用数据或卸载前请自行备份存档；存档、设置和自定义关卡位于应用私有数据目录。
 
 #### 从源码构建 Android APK
@@ -191,14 +192,14 @@ py -3 tools\finalize_apk.py out\smb1r-android.apk out\smb1r-android
 - Fully open source
 - Portable mode on desktop by creating `portable.txt` next to the executable
 
-### Android Port (Retroid Pocket Duo Lite)
+### Android Port (Retroid Pocket Duo Lite / KONKR Pocket Block)
 
-This is an unofficial Android port built for the **Retroid Pocket Duo Lite** (Android 15, arm64-v8a). It has only been tested on that device; other Android devices are untested.
+This is an unofficial Android port built primarily for the **Retroid Pocket Duo Lite** (Android 15, arm64-v8a). It has also been tested and works normally on the **KONKR Pocket Block (KPB)** (Android 12, MediaTek MT8786V/CU, arm64-v8a, 960×720). Other Android devices are untested.
 
 #### Requirements
 
-- Retroid Pocket Duo Lite (Android 15) or a similar arm64-v8a Android device (untested).
-- An **original Super Mario Bros. (SMB1) NES ROM**, which is **not included**. The app verifies the ROM hash during import and only accepts a valid vanilla SMB1 NES ROM.
+- Retroid Pocket Duo Lite (Android 15, arm64-v8a) or KONKR Pocket Block (KPB, Android 12, arm64-v8a, 960×720); other arm64-v8a Android devices are untested.
+- An **original Super Mario Bros. (SMB1) NES ROM**, which is **not included**. The app verifies the ROM hash during import and only accepts a valid vanilla SMB1 NES ROM; it only needs to be imported once, and the original file is not required afterward.
 - Internet access for Level Share Square (LSS) online level browsing and download.
 
 #### Installation and first run
@@ -208,12 +209,13 @@ This is an unofficial Android port built for the **Retroid Pocket Duo Lite** (An
 3. Launch the app. On the ROM verification screen, either:
    - tap **BROWSE FILES... / 选择文件** and choose your `.nes` ROM, or
    - place the `.nes` file in `Download`, `/sdcard/roms`, `/sdcard/SMB1R`, or the app's external files folder `/storage/emulated/0/Android/data/io.github.maxwall.smb1r/files/`, then restart the app for auto-import.
-4. To replace the ROM later, open **Settings → Data → Reverify ROM / 重新校验 ROM**. Existing saves are preserved.
+4. **The ROM is only needed once**: the app saves a private copy as `baserom.nes` in its app-private data directory. Later launches and installing newer versions over the existing app do not need the original `.nes` file, so you can delete it from your Downloads folder. You only need the original `.nes` again after clearing app data, reinstalling, or manually re-verifying the ROM.
+5. To replace the ROM later, open **Settings → Data → Reverify ROM / 重新校验 ROM**. Existing saves are preserved.
 
 #### Controls and display
 
 - Physical gamepad is supported. Default mapping: **A = Back, B = Confirm**.
-- The game runs on the single **top screen** of the Dual Screen handheld.
+- On the Retroid Pocket Duo Lite, the game runs on the single **top screen** of the dual-screen handheld; it also displays normally on the single-screen KONKR Pocket Block.
 - Under **Settings → Video**, choose a 16:9 aspect ratio and enable the fullscreen option for full-screen play with the system status bar hidden.
 - The custom level editor has been rebuilt for handheld touch input; see “Custom level editor (handheld touch mode)” below.
 
@@ -244,7 +246,7 @@ Android/mobile uses a dedicated touch UI for the level editor; desktop mouse and
 - **Resource Packs → Open Folder** currently cannot open a system file manager on Android. Resource packs live in app-private storage (`/data/user/0/io.github.maxwall.smb1r/files/resource_packs`), which other apps cannot access, so the OS only shows a generic app chooser. Planned fix: move resource packs to the app's external files directory and open system DocumentsUI directly.
 - **Custom levels**: Level Share Square online browsing/downloading works when network access is available. Importing a local `.lvl` file by copying it into `custom_levels` is not practical on Android yet for the same private-storage reason, and there is no file-picker import button.
 - Creating a new resource pack blocks the UI for roughly 15-20 seconds on device.
-- Only tested on a Retroid Pocket Duo Lite (Android 15); other Android devices are untested.
+- Tested and working on Retroid Pocket Duo Lite (Android 15) and KONKR Pocket Block (KPB, Android 12, MediaTek MT8786V/CU, 960×720); other Android devices are untested.
 - Back up your saves before clearing app data or uninstalling. Saves, settings, and custom levels are stored in the app's private data directory.
 
 #### Building the Android APK from source
