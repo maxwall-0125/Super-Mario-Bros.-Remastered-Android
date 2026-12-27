@@ -96,7 +96,6 @@ Android/移动端启用专门的触屏关卡编辑器界面，桌面端的鼠标
 
 需要：Godot 4.6.1 及 Android 导出模板、JDK 17、Android SDK（含 build-tools）、Python 3，以及用于测试的 arm64-v8a Android 设备。
 
-仓库中的 `export_presets.cfg` 已清理：**Git 中不保存 keystore 路径或密码**。构建时通过环境变量提供签名信息（切勿提交到仓库）：
 
 ```powershell
 $env:JAVA_HOME = "C:\path\to\jdk17"
@@ -121,10 +120,6 @@ py -3 tools\finalize_apk.py out\smb1r-android.apk out\smb1r-android
 # 输出：out\smb1r-android-signed.apk
 ```
 
-注意：
-
-- 请把发布 keystore 和密码备份在仓库之外。后续更新必须使用同一 keystore 签名，否则用户无法覆盖安装旧版本，也无法保留数据。
-- `tools/finalize_apk.py` 通过 `ANDROID_HOME` / `ANDROID_SDK_ROOT`（或 `ANDROID_BUILD_TOOLS`）定位 `zipalign` 和 `apksigner`，并从 `SMB1R_KEYSTORE`、`SMB1R_KEY_ALIAS`、`SMB1R_KEYSTORE_PASSWORD` 读取签名信息。
 
 ### 原版桌面版下载
 
