@@ -1,0 +1,45 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://Scripts/UI/SelectableResetBindingsNode.gd" id="1_reset"]
+[ext_resource type="Texture2D" uid="uid://3p2l7rec0gh5" path="res://Assets/Sprites/UI/Cursor.png" id="2_reset"]
+[ext_resource type="Script" uid="uid://cbal8ms2oe1ik" path="res://Scripts/Classes/Components/ResourceSetterNew.gd" id="3_reset"]
+[ext_resource type="Script" uid="uid://co6tjg3w6qpd8" path="res://Scripts/Parts/LabelFontChanger.gd" id="4_reset"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_reset"]
+atlas = ExtResource("2_reset")
+region = Rect2(0, 0, 8, 8)
+
+[node name="ResetBindings" type="HBoxContainer"]
+custom_minimum_size = Vector2(0, 14)
+offset_right = 253.0
+offset_bottom = 14.0
+mouse_filter = 0
+theme_override_constants/separation = 0
+script = ExtResource("1_reset")
+
+[node name="Cursor" type="TextureRect" parent="."]
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = SubResource("AtlasTexture_reset")
+stretch_mode = 3
+
+[node name="ResourceSetter" type="Node" parent="Cursor" node_paths=PackedStringArray("node_to_affect")]
+process_mode = 3
+script = ExtResource("3_reset")
+node_to_affect = NodePath("..")
+property_name = "texture"
+mode = 1
+json_path = "res://Assets/Sprites/UI/Cursor.json"
+
+[node name="Title" type="Label" parent="."]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 2
+text = "Reset Bindings"
+uppercase = true
+
+[node name="LabelFontChanger" type="Node" parent="." node_paths=PackedStringArray("labels")]
+script = ExtResource("4_reset")
+labels = [NodePath("../Title")]

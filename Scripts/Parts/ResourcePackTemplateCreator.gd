@@ -36,15 +36,25 @@ func create_template() -> void:
 			destination = i.replace(Global.config_path.path_join("resource_packs/BaseAssets"), Global.config_path.path_join("resource_packs/new_pack"))
 		var data = []
 		if i.contains(".fnt"):
-			print("Got fnt file")
-			var fnt_file = FileAccess.open(i.replace(".fnt", ".txt"), FileAccess.READ)
-			print(fnt_file)
-			data = fnt_file.get_buffer(fnt_file.get_length())
-			print(data)
+			var fnt_txt_path: String = i.replace(".fnt", ".txt")
+			if FileAccess.file_exists(fnt_txt_path):
+				var fnt_file = FileAccess.open(fnt_txt_path, FileAccess.READ)
+				if fnt_file != null:
+					print("Got fnt file")
+					print(fnt_file)
+					data = fnt_file.get_buffer(fnt_file.get_length())
+					print(data)
+					fnt_file.close()
+			if data.is_empty() and FileAccess.file_exists(i):
+				# Fonts added by the Android port (e.g. FontZH.fnt) have no .txt twin.
+				data = FileAccess.get_file_as_bytes(i)
 		elif i.ends_with("/ScoreFont.png"):
 			# For some reason, Godot's BMFont importer REALLY
 			# doesn't like ScoreFont when the PNG is saved at runtime
-			data = FileAccess.get_file_as_bytes(i + ".txt")
+			if FileAccess.file_exists(i + ".txt"):
+				data = FileAccess.get_file_as_bytes(i + ".txt")
+			elif FileAccess.file_exists(i):
+				data = FileAccess.get_file_as_bytes(i)
 		elif i.contains(".svg"):
 			## DON'T import SVGs
 			continue
@@ -72,6 +82,11 @@ func create_template() -> void:
 					## guzlad: No OGG yet
 					_:
 						data = resource.get_data()
+			elif FileAccess.file_exists(i + ".txt"):
+				# Skipped textures (font atlases) are shipped as .txt byte carriers.
+				data = FileAccess.get_file_as_bytes(i + ".txt")
+			elif FileAccess.file_exists(i):
+				data = FileAccess.get_file_as_bytes(i)
 		else:
 			if OS.is_debug_build(): print("else:" + i)
 			var old_file = FileAccess.open(i, FileAccess.READ)

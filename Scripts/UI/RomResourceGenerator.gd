@@ -8,7 +8,12 @@ static var updating := false
 
 func _ready() -> void:
 	Global.get_node("GameHUD").hide()
-	if updating: $MarginContainer/ProgressBar/Label.text = "UPDATING ASSETS..."
+	if String(Settings.file.game.lang).begins_with("zh"):
+		$MarginContainer/ProgressBar/Label.text = "正在更新资源..." if updating else "正在提取资源..."
+		$MarginContainer/ProgressBar/Label2.text = "如果资源已损坏，可以在设置菜单中重新校验 ROM，以重新提取资源。"
+		error.text = "错误\n缺少精灵 JSON 文件"
+	elif updating:
+		$MarginContainer/ProgressBar/Label.text = "UPDATING ASSETS..."
 	rom = FileAccess.get_file_as_bytes(Global.rom_path)
 	prg_rom_size = rom[4] * 16384
 	chr_rom = rom.slice(16 + prg_rom_size)

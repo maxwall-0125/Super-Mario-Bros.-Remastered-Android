@@ -120,7 +120,16 @@ var pasting_bounds := Rect2()
 
 enum EditorState{IDLE, TILE_MENU, MODIFYING_TILE, SAVE_MENU, SELECTING_TILE_SCENE, QUITTING, PLAYTESTING, TRACK_EDITING, CONNECTING}
 
+enum TouchTool{BRUSH, ERASER, PAN, AREA_FILL, AREA_ERASE, MULTI_SELECT, INSPECT, PICK, MOVE_PLAYER, QUICK_CONNECT}
+
 var current_state := EditorState.IDLE
+var handheld_mode := false
+var touch_tool := TouchTool.BRUSH
+var hh_pointer_over_ui := false
+var hh_touch_gesture_active := false
+var hh_touch_suppress_paint := false
+const TOUCH_MIN_ZOOM := 0.5
+const TOUCH_MAX_ZOOM := 2.0
 
 const BOUNDARY_CONNECT_TILE := Vector2i.ZERO
 
@@ -453,6 +462,138 @@ func close_save_menu() -> void:
 	menu_open = false
 	current_state = EditorState.TILE_MENU
 
+func set_touch_tool(tool: int) -> void:
+	touch_tool = tool
+	if tool != TouchTool.BRUSH:
+		pasting_area = false
+	if not (tool in [TouchTool.MULTI_SELECT, TouchTool.AREA_FILL, TouchTool.AREA_ERASE]):
+		area_selecting = false
+		multi_selecting = false
+		selected_area = false
+	if tool != TouchTool.INSPECT and inspect_mode:
+		inspect_mode = false
+		Input.set_custom_mouse_cursor(null)
+
+func get_editor_zoom() -> float:
+	return %Camera.zoom.x
+
+func set_editor_zoom(target_zoom: float, anchor_screen = null) -> void:
+	var cam: Camera2D = %Camera
+	var new_zoom: float = clamp(target_zoom, TOUCH_MIN_ZOOM, TOUCH_MAX_ZOOM)
+	var old_zoom: float = cam.zoom.x
+	if is_equal_approx(old_zoom, new_zoom):
+		return
+	var vp_size: Vector2 = get_viewport().get_visible_rect().size
+	var anchor: Vector2 = vp_size * 0.5 if anchor_screen == null else anchor_screen
+	cam.global_position += (anchor - vp_size * 0.5) * (1.0 / old_zoom - 1.0 / new_zoom)
+	cam.zoom = Vector2(new_zoom, new_zoom)
+
+func pan_camera_screen(screen_delta: Vector2) -> void:
+	%Camera.global_position -= screen_delta / max(%Camera.zoom.x, 0.01)
+
+func touch_select_tile_step(step: int) -> void:
+	if tile_list.is_empty():
+		return
+	selected_tile_index = wrap(selected_tile_index + step, 0, tile_list.size())
+	on_tile_selected(tile_list[selected_tile_index])
+
+func touch_select_layer_step(step: int) -> void:
+	current_layer = clamp(current_layer + step, 0, entity_layer_nodes.size() - 1)
+	handle_layers()
+
+func touch_tile_position_from_screen(screen_pos: Vector2) -> Vector2i:
+	var world_pos: Vector2 = get_viewport().get_canvas_transform().affine_inverse() * screen_pos
+	var snapped_position = ((world_pos - CURSOR_OFFSET).snapped(Vector2(16, 16))) + CURSOR_OFFSET
+	var tile_position = global_position_to_tile_position(snapped_position + Vector2(-8, -8))
+	tile_position.y = clamp(tile_position.y, -30, 1)
+	tile_position.x = clamp(tile_position.x, -16, INF)
+	return tile_position
+
+func touch_sync_selector() -> void:
+	for s in tile_list:
+		var is_match := false
+		match current_tile_type:
+			TileType.ENTITY:
+				if s.type == 1 and s.entity_id == current_entity_id:
+					is_match = true
+			TileType.TILE:
+				if s.type == 0 and s.source_id == current_tile_source and s.tile_coords == current_tile_coords:
+					is_match = true
+			TileType.TERRAIN:
+				if s.type == 2 and s.terrain_id == current_terrain_id:
+					is_match = true
+		if is_match:
+			selected_tile_index = tile_list.find(s)
+			on_tile_selected(s)
+			return
+
+func touch_pick_at(tile_position: Vector2i) -> void:
+	cursor_tile_position = tile_position
+	pick_tile(tile_position)
+	touch_sync_selector()
+
+func touch_copy_selected_area(cut := false) -> bool:
+	if not selected_area:
+		return false
+	copied_tile = null
+	var top_corner = select_bounds.position
+	select_start = top_corner
+	select_end = select_start + select_bounds.size
+	pasting_bounds = get_area_bounds(top_corner, select_start, select_end, multi_select_layer)
+	copied_area = save_area(top_corner, select_start, select_end, multi_select_layer)
+	multi_selecting = false
+	selected_area = false
+	if cut:
+		mass_remove(top_corner, select_start, select_end, multi_select_layer)
+		Global.log_comment("Area Cut!")
+	else:
+		Global.log_comment("Area Copied!")
+	return true
+
+func touch_save_selected_blueprint() -> bool:
+	if not selected_area:
+		return false
+	var top_corner = select_bounds.position
+	select_start = top_corner
+	select_end = select_start + select_bounds.size
+	area_to_save = save_area(top_corner, select_start, select_end, multi_select_layer)
+	%SaveBlueprint.show()
+	current_state = EditorState.SAVE_MENU
+	return true
+
+func touch_start_paste() -> bool:
+	if copied_tile != null or copied_area.size() > 0:
+		copied_tile = null
+		pasting_area = true
+		return true
+	return false
+
+func touch_move_player(tile_position: Vector2i) -> void:
+	var players = get_tree().get_nodes_in_group("Players")
+	if players.is_empty():
+		return
+	var player = players[0]
+	var old_tile = player.get_meta("tile_position", Vector2i.ZERO)
+	var new_position = tile_position * 16
+	player.global_position = new_position + Vector2i(8, 16)
+	entity_tiles[0].erase(old_tile)
+	entity_tiles[0].set(tile_position, player)
+	player.reset_physics_interpolation()
+	player.set_meta("tile_position", tile_position)
+	if player.has_method("recenter_camera"):
+		player.recenter_camera()
+
+func touch_try_quick_connect(tile_position: Vector2i) -> bool:
+	var target = entity_tiles[current_layer].get(tile_position)
+	if target == null or not target.has_node("SignalExposer"):
+		return false
+	if not target.get_node("SignalExposer").can_output:
+		return false
+	quick_connecting = true
+	%TileModifierMenu.editing_node = target
+	%TileModifierMenu.begin_signal_connection()
+	return true
+
 func handle_tile_cursor() -> void:
 	%TileCursor.show()
 	$TileCursor/SpaceWarning.visible = Input.is_action_pressed("quick_connect")
@@ -475,21 +616,34 @@ func handle_tile_cursor() -> void:
 	if Input.is_action_just_released("mb_left"):
 		can_place = true
 	%AreaPlacePreview.global_position = ((snapped_position) - (%AreaPlacePreview.size / 2)) + offset
-	inspect_mode = Input.is_action_pressed("editor_inspect") and not area_selecting and not multi_selecting
+	var ui_blocked: bool = handheld_mode and hh_pointer_over_ui
+	var touch_locked: bool = handheld_mode and (hh_touch_gesture_active or hh_touch_suppress_paint or touch_tool in [TouchTool.PAN, TouchTool.INSPECT, TouchTool.PICK, TouchTool.MOVE_PLAYER, TouchTool.QUICK_CONNECT])
+	var left_pressed: bool = Input.is_action_pressed("mb_left") and not touch_locked and not ui_blocked
+	var right_pressed: bool = Input.is_action_pressed("mb_right") and not touch_locked and not ui_blocked
+	var select_active: bool = Input.is_action_pressed("editor_select") or (handheld_mode and touch_tool in [TouchTool.AREA_FILL, TouchTool.AREA_ERASE])
+	var multi_active: bool = Input.is_action_pressed("multi_select") or (handheld_mode and touch_tool == TouchTool.MULTI_SELECT)
+	inspect_mode = (Input.is_action_pressed("editor_inspect") or (handheld_mode and touch_tool == TouchTool.INSPECT)) and not area_selecting and not multi_selecting
 	if inspect_mode and current_state == EditorState.IDLE:
-		handle_inspection(tile_position)
+		if not ui_blocked:
+			handle_inspection(tile_position)
 		if current_inspect_tile == null:
 			Input.set_custom_mouse_cursor(CURSOR_INSPECT)
 		else:
 			Input.set_custom_mouse_cursor(null)
 		return
 	if current_state == EditorState.IDLE:
-		if Input.is_action_pressed("mb_left"):
-			if (Input.is_action_pressed("editor_select")) and not area_selecting:
+		if left_pressed and handheld_mode and touch_tool == TouchTool.ERASER:
+			if not area_selecting and not multi_selecting:
+				remove_tile(tile_position)
+				target_mouse_icon = (CURSOR_ERASOR)
+		elif left_pressed:
+			if select_active and not area_selecting:
 				area_select_start(tile_position)
-			elif Input.is_action_pressed("multi_select") and (not multi_selecting or selected_area):
+				if handheld_mode and touch_tool == TouchTool.AREA_ERASE:
+					target_mouse_icon = (CURSOR_RULER)
+			elif multi_active and (not multi_selecting or selected_area):
 				multi_select_start(tile_position)
-			elif Input.is_action_pressed("editor_select") == false and Input.is_action_pressed("multi_select") == false:
+			elif select_active == false and multi_active == false:
 				area_selecting = false
 				multi_select_start()
 				multi_selecting = false
@@ -504,8 +658,8 @@ func handle_tile_cursor() -> void:
 						TileType.TERRAIN:
 							place_tile(tile_position, current_layer, current_terrain_id)
 					target_mouse_icon = (CURSOR_PENCIL)
-			
-		if Input.is_action_pressed("mb_right"):
+		
+		if right_pressed:
 			if Input.is_action_pressed("editor_select") and not area_selecting:
 				area_select_start(tile_position)
 				target_mouse_icon = (CURSOR_RULER)
@@ -519,31 +673,34 @@ func handle_tile_cursor() -> void:
 				multi_select_start()
 				multi_selecting = false
 		
-		if Global.multibind_action_just_pressed("scroll_up"):
-			selected_tile_index -= 1
-		if Global.multibind_action_just_pressed("scroll_down"):
-			selected_tile_index += 1
+		if not ui_blocked:
+			if Global.multibind_action_just_pressed("scroll_up"):
+				selected_tile_index -= 1
+			if Global.multibind_action_just_pressed("scroll_down"):
+				selected_tile_index += 1
 
-		if Global.multibind_action_just_pressed("ui_copy") and pasting_area == false and not multi_selecting:
-			copy_tile(tile_position, current_layer)
-		elif Global.multibind_action_just_pressed("ui_cut") and pasting_area == false and not multi_selecting:
-			copy_tile(tile_position, current_layer)
-			remove_tile(tile_position, current_layer)
-		elif Input.is_action_pressed("ui_paste"):
-			if copied_tile != null:
-				pasting_area = false
-				place_tile(tile_position, current_layer, copied_tile, copied_tile_info)
-			elif copied_area != {}:
-				copied_tile = null
-				pasting_area = true
-	
-		if Global.multibind_action_just_pressed("pick_tile"):
-			pick_tile(tile_position)
-	
-		if Input.is_action_pressed("ui_undo"):
-			undo()
-		elif Input.is_action_pressed("ui_redo"):
-			redo()
+			if Global.multibind_action_just_pressed("ui_copy") and pasting_area == false and not multi_selecting:
+				copy_tile(tile_position, current_layer)
+			elif Global.multibind_action_just_pressed("ui_cut") and pasting_area == false and not multi_selecting:
+				copy_tile(tile_position, current_layer)
+				remove_tile(tile_position, current_layer)
+			elif Input.is_action_pressed("ui_paste"):
+				if copied_tile != null:
+					pasting_area = false
+					place_tile(tile_position, current_layer, copied_tile, copied_tile_info)
+				elif copied_area != {}:
+					copied_tile = null
+					pasting_area = true
+		
+			if Global.multibind_action_just_pressed("pick_tile"):
+				pick_tile(tile_position)
+		
+			if Input.is_action_pressed("ui_undo"):
+				undo()
+			elif Input.is_action_pressed("ui_redo"):
+				redo()
+			else:
+				holding_commit = false
 		else:
 			holding_commit = false
 	
@@ -666,13 +823,16 @@ func handle_area_selecting(tile_position := Vector2i.ZERO) -> void:
 	%AreaSelectRect.size = abs(select_end - select_start) * 16 + Vector2i(16, 16)
 	if area_selecting:
 		if Input.is_action_just_released("mb_left"): 
-			match current_tile_type:
-				TileType.TILE:
-					mass_place(top_corner, select_start, select_end, current_layer, current_tile_coords, [current_tile_source])
-				TileType.ENTITY:
-					mass_place(top_corner, select_start, select_end, current_layer, current_entity_id)
-				TileType.TERRAIN:
-					mass_place(top_corner, select_start, select_end, current_layer, current_terrain_id)
+			if handheld_mode and touch_tool == TouchTool.AREA_ERASE:
+				mass_remove(top_corner, select_start, select_end)
+			else:
+				match current_tile_type:
+					TileType.TILE:
+						mass_place(top_corner, select_start, select_end, current_layer, current_tile_coords, [current_tile_source])
+					TileType.ENTITY:
+						mass_place(top_corner, select_start, select_end, current_layer, current_entity_id)
+					TileType.TERRAIN:
+						mass_place(top_corner, select_start, select_end, current_layer, current_terrain_id)
 			area_selecting = false
 		if Input.is_action_just_released("mb_right"): 
 			mass_remove(top_corner, select_start, select_end)

@@ -1,2 +1,12 @@
 # Normalize EOL for all files that Git considers text files.
 * text=auto eol=lf
+
+# Binary font payload carriers used by the Android resource-pack template copier.
+# These .txt files contain raw PNG/FNT bytes and must never be line-ending converted.
+Assets/Sprites/UI/Font.png.txt -text
+Assets/Sprites/UI/FontGA.png.txt -text
+Assets/Sprites/UI/FontJP.png.txt -text
+Assets/Sprites/UI/FontLL.png.txt -text
+Assets/Sprites/UI/FontZH.png.txt -text
+Assets/Sprites/UI/FontZH.txt -text
+Assets/Sprites/UI/ScoreFont.png.txt -text

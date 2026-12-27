@@ -1,0 +1,17 @@
+[remap]
+
+importer="font_data_bmfont"
+type="FontFile"
+uid="uid://bp1c1wxdi2cjf"
+path="res://.godot/imported/FontZH.fnt-acef0c5874c68547bf5cc440825b0a39.fontdata"
+
+[deps]
+
+source_file="res://Assets/Sprites/UI/FontZH.fnt"
+dest_files=["res://.godot/imported/FontZH.fnt-acef0c5874c68547bf5cc440825b0a39.fontdata"]
+
+[params]
+
+fallbacks=[]
+compress=true
+scaling_mode=0

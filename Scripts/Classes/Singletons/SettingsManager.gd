@@ -26,7 +26,9 @@ var file := {
 	},
 	"game": {
 		"campaign": "SMB1",
-		"lang": "en",
+		"lang": "zh_cn" if OS.get_locale().begins_with("zh") else "en",
+		"zh_auto_applied": true,
+		"controller_ab_swapped": false,
 	},
 	"editor": {
 		"seen_guide": false,
@@ -62,8 +64,8 @@ var file := {
 		"move_right": "0,1",
 		"move_up": "1,-1",
 		"move_down": "1,1",
-		"ui_accept": 0,
-		"ui_back": 1,
+		"ui_accept": 1,
+		"ui_back": 0,
 		"pause": 6
 	},
 	"visuals":
@@ -143,6 +145,19 @@ func load_settings() -> void:
 			file[section][key] = cfg_file.get_value(section, key)
 			print([section, key, cfg_file.get_value(section, key)])
 			print(file[section][key])
+	# Simplified Chinese locale was added in this build: on a Chinese system locale, switch an
+	# existing config to zh_cn once; a manual choice made later in Settings is kept.
+	if not bool(file.game.get("zh_auto_applied", false)):
+		file.game["zh_auto_applied"] = true
+		if OS.get_locale().begins_with("zh"):
+			file.game.lang = "zh_cn"
+	# Controller A/B layout: A = back, B = confirm (Retroid Pocket layout). Migrate
+	# configs saved before this change once; later manual remaps in Settings are kept.
+	if not bool(file.game.get("controller_ab_swapped", false)):
+		file.game["controller_ab_swapped"] = true
+		file.controller["ui_accept"] = 1
+		file.controller["ui_back"] = 0
+		save_settings()
 	fix_broken_settings()
 
 func fix_broken_settings() -> void:

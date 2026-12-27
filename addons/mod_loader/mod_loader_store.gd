@@ -117,11 +117,10 @@ var has_feature := {
 # =============================================================================
 
 func _init():
-	_update_ml_options_from_options_resource()
-	_update_ml_options_from_cli_args()
-	_configure_logger()
-	# ModLoaderStore is passed as argument so the cache data can be loaded on _init()
-	_ModLoaderCache.init_cache(self)
+	# Android port (unofficial Duo Lite build): build the default options profile directly.
+	# Loading options.tres here crashed natively on Android (SIGSEGV when reading
+	# options_resource.current_options), so the mod loader is initialised with defaults.
+	ml_options = ModLoaderOptionsProfile.new()
 
 
 func _exit_tree() -> void:

@@ -1,9 +1,11 @@
 [gd_resource type="FontVariation" format=3 uid="uid://bl7sbw4nx3l1t"]
 
 [ext_resource type="FontFile" uid="uid://djsv6aojrcuyg" path="res://Assets/Sprites/UI/Font.fnt" id="1_6xssw"]
+[ext_resource type="FontFile" path="res://Assets/Sprites/UI/FontZH.fnt" id="2_zhcn"]
 
 [resource]
 base_font = ExtResource("1_6xssw")
+fallbacks = [ExtResource("2_zhcn")]
 opentype_features = {
 1667329140: 0
 }

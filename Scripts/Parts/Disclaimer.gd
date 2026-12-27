@@ -5,10 +5,21 @@ var can_skip := false
 @export var default_font: Font = null
 
 func _enter_tree() -> void:
+	_apply_zh_line_spacing()
 	if Settings.file.game.lang != "jp":
 		for i in [$Title, $"1", $"2", $Enjoy]:
 			i.remove_theme_font_override("font")
 			i.uppercase = true
+
+func _apply_zh_line_spacing() -> void:
+	# The theme's Label line_spacing is -4 for the 8 px Latin pixel font, which makes
+	# wrapped 12 px CJK lines touch each other. Use the font's normal line height for zh.
+	var zh := String(Settings.file.game.lang).begins_with("zh")
+	for i in [$"1", $"2", $Enjoy]:
+		if zh:
+			i.add_theme_constant_override("line_spacing", 0)
+		else:
+			i.remove_theme_constant_override("line_spacing")
 
 func _ready() -> void:
 	var animation: Animation = $AnimationPlayer.get_animation_library("").get_animation(&"Go")

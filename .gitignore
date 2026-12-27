@@ -2,6 +2,7 @@
 .godot/
 /android/
 Exports/
+out/
 
 # GML specific ignores
 /mods
@@ -13,3 +14,16 @@ Exports/
 Assets/LevelGuides
 addons/discord-rpc-gd/bin/windows/~discord_game_sdk_binding_debug.dll
 godotgif/bin/~godotgif.windows.template_debug.x86_64.dll
+
+# Local build, signing, and device files (never commit)
+*.apk
+*.aab
+*.idsig
+*.keystore
+*.jks
+*.p12
+keystore/
+local.properties
+export_presets.local.cfg
+*.local.cfg
+.env

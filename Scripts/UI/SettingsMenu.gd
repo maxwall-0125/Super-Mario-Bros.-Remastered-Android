@@ -18,7 +18,57 @@ static var physics_warning_shown := false
 
 signal opened
 
+# Simplified Chinese glyphs are 12 px tall; the scene's negative row separations
+# (-4 / -8) squeeze CJK rows together, while positive spacing looks too loose.
+# Neutralise every negative VBoxContainer separation inside the menu for zh only.
+const ZH_ROW_SEPARATION := 0
+# zh rows are taller than the original 8 px font rows; give the panel nearly the
+# full viewport height so the title and bottom hint are no longer clipped.
+const ZH_ANCHOR_TOP := 0.02
+const ZH_ANCHOR_BOTTOM := 0.98
+
+var _applied_spacing_lang := ""
+
+func _ready() -> void:
+	_apply_zh_spacing()
+	_connect_reset_bindings()
+
+func _connect_reset_bindings() -> void:
+	var root_path := "PanelContainer/MarginContainer/VBoxContainer"
+	for page_name in ["KeyboardControls", "Controller"]:
+		var page := get_node(root_path + "/" + page_name)
+		page.get_node("ResetBindings").button_pressed.connect(page.get_node("InputMapSaving").reset_bindings)
+
+func _apply_zh_spacing() -> void:
+	var current_lang := String(Settings.file.game.lang)
+	_applied_spacing_lang = current_lang
+	var zh := current_lang.begins_with("zh")
+	if not has_meta("zh_orig_anchors"):
+		set_meta("zh_orig_anchors", [anchor_top, anchor_bottom])
+	var anchors: Array = get_meta("zh_orig_anchors")
+	if zh:
+		anchor_top = ZH_ANCHOR_TOP
+		anchor_bottom = ZH_ANCHOR_BOTTOM
+	else:
+		anchor_top = anchors[0]
+		anchor_bottom = anchors[1]
+	_apply_zh_separation(self, zh)
+
+func _apply_zh_separation(node: Node, zh: bool) -> void:
+	if node is VBoxContainer:
+		if not node.has_meta("zh_orig_sep"):
+			node.set_meta("zh_orig_sep", node.get_theme_constant("separation"))
+		var orig: int = node.get_meta("zh_orig_sep")
+		if orig < 0:
+			node.add_theme_constant_override("separation", ZH_ROW_SEPARATION if zh else orig)
+	for child in node.get_children():
+		_apply_zh_separation(child, zh)
+
 func _process(_delta: float) -> void:
+	# The language can be changed from inside this menu (WindowChanger.language_changed),
+	# which swaps the translated text immediately but leaves the old row spacing behind.
+	if String(Settings.file.game.lang) != _applied_spacing_lang:
+		_apply_zh_spacing()
 	category_select_active = current_container.selected_index == -1 and active
 	%Category.text = tr(current_container.category_name)
 	%Icon.region_rect.position.x = category_index * 24
@@ -78,6 +128,7 @@ func open_pack_config_menu(pack: ResourcePackContainer) -> void:
 
 func open() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	_apply_zh_spacing()
 	opened.emit()
 	update_all_starting()
 	$PanelContainer/MarginContainer/VBoxContainer/KeyboardControls.selected_index = -1
