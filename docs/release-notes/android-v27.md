@@ -16,8 +16,18 @@
   - 面向 Retroid Pocket Duo Lite 的 Android 移植：上屏单屏显示、实体手柄支持、ROM 自动导入与哈希校验。
   - 简体中文本地化（`zh_cn`），修复菜单、免责声明、游戏内设置等处的字间距；游戏 HUD 的 "MARIO / WORLD / TIME" 保持英文。
   - 手柄默认键位为 **A = 返回，B = 确认**；控制器设置提供可触屏点击的“重置按键绑定”行。
-  - 自定义关卡编辑器掌机触屏模式：屏幕常驻按钮、手势操作和“更多工具”抽屉。
+  - 自定义关卡编辑器增加掌机触屏 UI（常驻按钮、单指绘制、双指平移/捏合缩放及“更多工具”抽屉）。
   - 资源包字体贴图完整打包、无效字体安全回退、创建完成后自动刷新资源包列表。
+
+## 自定义关卡编辑器：为触屏专门重构
+
+Android/移动端启用了专门的触屏关卡编辑器界面，桌面端的鼠标与键盘操作保持不变：
+
+- **画布手势**：画笔/橡皮模式下单指点按或拖动绘制；绘制时双指拖动平移画布、双指捏合缩放；切换到“抓手”后可用单指拖动画布。
+- **顶部快捷按钮**：菜单、保存、试玩/停止、撤销、重做、缩放 +/−。
+- **右侧工具栏**：画笔、橡皮、抓手和“更多”工具抽屉；底部可切换当前图块与图层。
+- **“更多工具”抽屉**：区域填充、区域擦除、框选、复制、剪切、粘贴、存蓝图、检查、取块、移动起点和连线。
+- **触屏辅助**：屏幕底部显示当前工具的操作提示；界面会根据当前状态显示“停止试玩 / 关闭菜单 / 取消连线”等触屏按钮。
 
 ## 安装与运行
 
@@ -53,6 +63,7 @@ Highlights:
 
 - **v27 launcher icon fix**: dedicated Android adaptive icon assets; the orange question block is scaled to about 64% of the canvas so all four black corner dots remain visible under launcher masks.
 - **v25 language order**: Simplified Chinese is now the first language option, with locale-code flag mapping.
-- Bilingual README (Chinese default) and all cumulative fixes through v24: Chinese localization and spacing fixes, **A = Back / B = Confirm**, handheld touch level editor, resource-pack font fixes.
+- Bilingual README (Chinese default) and all cumulative fixes through v24: Chinese localization and spacing fixes, **A = Back / B = Confirm**, resource-pack font fixes.
+- **Custom level editor rebuilt for touch**: Android/mobile gets a dedicated touch UI while desktop mouse/keyboard controls remain unchanged — persistent top shortcuts (Menu, Save, Play/Stop, Undo, Redo, Zoom), Draw/Erase/Pan tools, tile/layer switching, one-finger drawing, two-finger pan and pinch zoom, plus a “More Tools” drawer (Fill Area, Erase Area, Select, Copy, Cut, Paste, Save BP, Inspect, Pick, Move Start, Link).
 
 You must provide your own original Super Mario Bros. (SMB1) NES ROM. No ROM or original Nintendo assets are included. Licensed under GNU GPLv3. Not affiliated with or endorsed by Nintendo.

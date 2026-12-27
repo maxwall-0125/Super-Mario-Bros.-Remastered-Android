@@ -62,14 +62,24 @@ This project is not a replacement for the original Super Mario Bros. games. Supe
 - 支持实体手柄，默认键位为 **A = 返回，B = 确认**。
 - 游戏运行在双屏掌机的**上屏单屏**。
 - 在 **设置 → 视频** 中选择 16:9 分辨率并开启全屏选项，可获得全屏显示并隐藏系统状态栏。
-- 自定义关卡编辑器提供掌机触屏模式：屏幕常驻按钮、手势操作和“更多工具”抽屉。
+- 自定义关卡编辑器已为掌机触屏专门重构，详见下方“自定义关卡编辑器（掌机触屏模式）”。
+
+#### 自定义关卡编辑器（掌机触屏模式）
+
+Android/移动端启用专门的触屏关卡编辑器界面，桌面端的鼠标与键盘操作保持不变：
+
+- **画布手势**：画笔/橡皮模式下单指点按或拖动绘制；绘制时双指拖动平移画布、双指捏合缩放；切换到“抓手”后可用单指拖动画布。
+- **顶部快捷按钮**：菜单、保存、试玩/停止、撤销、重做、缩放 +/−。
+- **右侧工具栏**：画笔、橡皮、抓手和“更多”工具抽屉；底部可切换当前图块与图层。
+- **“更多工具”抽屉**：区域填充、区域擦除、框选、复制、剪切、粘贴、存蓝图、检查、取块、移动起点和连线。
+- **触屏辅助**：屏幕底部显示当前工具的操作提示；根据当前状态显示“停止试玩 / 关闭菜单 / 取消连线”等触屏按钮。
 
 #### 移植版改动（截至 v27）
 
 - 面向 Retroid Pocket Duo Lite 的 Android 移植：上屏单屏显示、实体手柄支持、ROM 自动导入与哈希校验。
 - 简体中文本地化（`zh_cn`），补充像素中文字体回退并修复菜单、免责声明、游戏内设置等处的字间距问题。游戏 HUD 中的 “MARIO / WORLD / TIME” 保持原版英文。
 - 手柄默认键位调整为 A = 返回、B = 确认；控制器设置中提供可触屏点击的“重置按键绑定”行。
-- 自定义关卡编辑器增加掌机触屏 UI。
+- 自定义关卡编辑器增加掌机触屏 UI：常驻按钮、单指绘制、双指平移/捏合缩放及“更多工具”抽屉（详见上方“自定义关卡编辑器（掌机触屏模式）”）。
 - v24 修复：创建新资源包时完整复制字体贴图（通过 `.txt` 二进制载体打进 APK）；无效字体自动回退，避免 HUD/UI 文字挤压；创建完成后自动刷新资源包列表。
 - v25 调整：语言列表中**简体中文排在最前面**；国旗改为按语言代码映射，避免重排语言后国旗错位，同时不影响制作人员名单界面的国旗。
 - v27 调整：桌面图标改为独立 Android 自适应图标，问号砖块缩至画布中央约 64%，四角四个黑点完整显示，修复 v25 桌面图标被放大裁切的问题。
@@ -206,14 +216,24 @@ This is an unofficial Android port built for the **Retroid Pocket Duo Lite** (An
 - Physical gamepad is supported. Default mapping: **A = Back, B = Confirm**.
 - The game runs on the single **top screen** of the Dual Screen handheld.
 - Under **Settings → Video**, choose a 16:9 aspect ratio and enable the fullscreen option for full-screen play with the system status bar hidden.
-- The custom level editor includes a touch-friendly handheld mode: on-screen buttons, gestures, and a "more tools" drawer.
+- The custom level editor has been rebuilt for handheld touch input; see “Custom level editor (handheld touch mode)” below.
+
+#### Custom level editor (handheld touch mode)
+
+Android/mobile uses a dedicated touch UI for the level editor; desktop mouse and keyboard controls remain unchanged:
+
+- **Canvas gestures**: tap or drag to paint with Draw/Erase; while drawing, drag with two fingers to pan and pinch to zoom; with Pan selected, drag the canvas with one finger.
+- **Top shortcuts**: Menu, Save, Play/Stop, Undo, Redo, and Zoom +/−.
+- **Right toolbar**: Draw, Erase, Pan, and a “More” tools drawer; choose the active tile and layer at the bottom.
+- **More tools drawer**: Fill Area, Erase Area, Select, Copy, Cut, Paste, Save BP, Inspect, Pick, Move Start, and Link.
+- **Touch feedback**: an on-screen hint shows the current tool’s controls; context buttons provide Stop, Close Menu, and Cancel Link where needed.
 
 #### Changes in this port (through v27)
 
 - Android port for Retroid Pocket Duo Lite: single top-screen display, physical gamepad support, and automatic ROM import with hash verification.
 - Simplified Chinese localization (`zh_cn`) with pixel-font fallback and spacing fixes for menus, disclaimer, and in-game settings. Gameplay HUD labels ("MARIO", "WORLD", "TIME") remain in English.
 - Controller mapping changed to A = Back, B = Confirm, with a touch-tappable "Reset Key Bindings" row in controller settings.
-- Handheld touch UI for the custom level editor.
+- Handheld touch mode for the custom level editor: persistent on-screen buttons, one-finger drawing, two-finger pan/pinch zoom, and a “More tools” drawer (see “Custom level editor (handheld touch mode)” above).
 - v24 fixes: creating a new resource pack now copies all font atlases (packed into the APK via `.txt` binary carriers); invalid fonts safely fall back to avoid squeezed HUD/UI text; the resource pack list refreshes automatically after creation.
 - v25 change: **Simplified Chinese is now the first option** in the language list; flags are looked up by locale code so reordering languages does not break flag icons or the Credits screen.
 - v27 change: launcher icon now uses dedicated Android adaptive icon assets with the question block scaled to about 64% of the canvas, keeping all four black corner dots visible instead of being cropped by the launcher mask.
