@@ -1,74 +1,234 @@
-# Super Mario Bros Remastered
+# Super Mario Bros. Remastered — 非官方 Android 移植版 / Unofficial Android Port
 
-A Remake / Celebration of the original 'Super Mario Bros.' games. Features new levels, custom modes, new characters, alongside a full level editor / custom level system!
+[简体中文](#简体中文) | [English](#english)
 
-> **Unofficial Android Port (Retroid Pocket Duo Lite)**
-> This repository is a fork of [JHDev2006/Super-Mario-Bros.-Remastered-Public](https://github.com/JHDev2006/Super-Mario-Bros.-Remastered-Public) (based on commit `7fe1ff7`) with an unofficial Android port for Retroid Pocket Duo Lite.
-> It is licensed under the GNU GPLv3 (see [LICENSE](LICENSE)). This is a fan project, not an official release, and is not affiliated with or endorsed by Nintendo.
+> 本项目是基于 [JHDev2006/Super-Mario-Bros.-Remastered-Public](https://github.com/JHDev2006/Super-Mario-Bros.-Remastered-Public)（基础提交 `7fe1ff7`）的**非官方 Android 移植版**，主要面向 **Retroid Pocket Duo Lite**。
+> 本项目遵循 GNU GPLv3 许可，与任天堂无关联，也不代表官方发布。
+>
+> This repository is an **unofficial Android port** of [JHDev2006/Super-Mario-Bros.-Remastered-Public](https://github.com/JHDev2006/Super-Mario-Bros.-Remastered-Public) (based on commit `7fe1ff7`), primarily targeting the **Retroid Pocket Duo Lite**. Licensed under GNU GPLv3. Not affiliated with or endorsed by Nintendo.
 
 <img width="3840" height="2160" alt="SMB1R_BANNER_printable" src="https://github.com/user-attachments/assets/ed0e97a8-614a-44e2-b69f-2654fca6196c" />
 
-### Art by [@krystalphantasm.bsky.social](https://bsky.app/profile/krystalphantasm.bsky.social/post/3lvgmgvjeks2f)
+### 美术 / Art by [@krystalphantasm.bsky.social](https://bsky.app/profile/krystalphantasm.bsky.social/post/3lvgmgvjeks2f)
 
-### Download (original upstream releases): https://github.com/JHDev2006/Super-Mario-Bros.-Remastered-Public/releases
+### 上游原版下载 / Upstream downloads: https://github.com/JHDev2006/Super-Mario-Bros.-Remastered-Public/releases
 
-### Android port downloads: see the Releases page of this repository
+### Android 移植版下载 / Android port downloads: 本仓库 Releases 页面 / [Releases](../../releases)（最新 v25：`smb1r-android-v25.apk`）
 
-# Requires an original SMB1 NES ROM to play! None of the original assets are contained in the source code, unless it was originally made by us!
+**必须自备原版《超级马力欧兄弟》（SMB1）NES ROM 才能游玩，仓库不包含 ROM 或原版任天堂素材。**
 
-# This does NOT act as a replacement for the original Super Mario Bros. games. Super Mario Bros. & Super Mario Bros.: The Lost Levels, can be played now on Nintendo Switch, through Nintendo Switch Online
+**Requires an original Super Mario Bros. (SMB1) NES ROM to play. No NES ROM or original Nintendo assets are included in this repository.**
 
-## Features
-- Super Mario Bros., Super Mario Bros.: The Lost Levels, Super Mario Bros. Special and All Night Nippon: Super Mario Bros. Fully recreated from the ground up!
-- Improved physics / level design
-- Resource Packs! Fully customize how the game looks and sounds.
-- Custom Characters - Add in your own characters to use in game.
-- Fully Open Source!
-- Level Share Square Partnered
-- Portable mode by creating `portable.txt` in the executable directory
+本移植版不能替代原版《超级马力欧兄弟》游戏。原版及《Super Mario Bros.: The Lost Levels》可通过 Nintendo Switch Online 游玩。
 
-## Android Port (Retroid Pocket Duo Lite)
+This project is not a replacement for the original Super Mario Bros. games. Super Mario Bros. & Super Mario Bros.: The Lost Levels are available on Nintendo Switch through Nintendo Switch Online.
 
-Unofficial Android port of SMB1R, built for the **Retroid Pocket Duo Lite** (Android 15, arm64-v8a). It has only been tested on that device; other Android devices are untested.
+---
 
-### Requirements
+## 简体中文
+
+### 功能特性
+
+- 从零重制《Super Mario Bros.》《Super Mario Bros.: The Lost Levels》《Super Mario Bros. Special》和《All Night Nippon: Super Mario Bros.》
+- 改进的物理与关卡设计
+- 资源包（Resource Packs）：自定义游戏外观与音效
+- 自定义角色
+- 完整关卡编辑器与自定义关卡系统
+- 与 Level Share Square（LSS）合作，支持在线浏览和下载关卡
+- 完全开源
+- 桌面版支持便携模式：在可执行文件目录创建 `portable.txt`
+
+### Android 移植版（Retroid Pocket Duo Lite）
+
+非官方 Android 移植版，针对 **Retroid Pocket Duo Lite**（Android 15，arm64-v8a）制作。目前只在该设备上测试过，其他 Android 设备未经测试。
+
+#### 运行要求
+
+- Retroid Pocket Duo Lite（Android 15）或类似的 arm64-v8a Android 设备（未经测试）。
+- **原版《超级马力欧兄弟》（SMB1）NES ROM**，需自备，仓库不提供。应用会在导入时校验 ROM 哈希，只接受有效的原版 SMB1 NES ROM。
+- 使用 Level Share Square（LSS）在线浏览/下载关卡时需要联网。
+
+#### 安装与首次运行
+
+1. 从本仓库 **Releases** 页面下载已签名的 APK（v25 文件名：`smb1r-android-v25.apk`）。
+2. 安装到掌机；如系统提示，请允许当前文件管理器“安装未知应用”。
+3. 启动应用，在 ROM 校验界面选择其一：
+   - 点击 **选择文件... / BROWSE FILES...**，手动选择你的 `.nes` ROM；或
+   - 把 `.nes` 文件放到 `Download`、`/sdcard/roms`、`/sdcard/SMB1R` 或应用的外部专属目录 `/storage/emulated/0/Android/data/io.github.maxwall.smb1r/files/`，重启应用即可自动导入。
+4. 之后如需更换 ROM：打开 **设置 → 数据 → 重新校验 ROM**。已有存档会保留。
+
+#### 操作与显示
+
+- 支持实体手柄，默认键位为 **A = 返回，B = 确认**。
+- 游戏运行在双屏掌机的**上屏单屏**。
+- 在 **设置 → 视频** 中选择 16:9 分辨率并开启全屏选项，可获得全屏显示并隐藏系统状态栏。
+- 自定义关卡编辑器提供掌机触屏模式：屏幕常驻按钮、手势操作和“更多工具”抽屉。
+
+#### 移植版改动（截至 v25）
+
+- 面向 Retroid Pocket Duo Lite 的 Android 移植：上屏单屏显示、实体手柄支持、ROM 自动导入与哈希校验。
+- 简体中文本地化（`zh_cn`），补充像素中文字体回退并修复菜单、免责声明、游戏内设置等处的字间距问题。游戏 HUD 中的 “MARIO / WORLD / TIME” 保持原版英文。
+- 手柄默认键位调整为 A = 返回、B = 确认；控制器设置中提供可触屏点击的“重置按键绑定”行。
+- 自定义关卡编辑器增加掌机触屏 UI。
+- v24 修复：创建新资源包时完整复制字体贴图（通过 `.txt` 二进制载体打进 APK）；无效字体自动回退，避免 HUD/UI 文字挤压；创建完成后自动刷新资源包列表。
+- v25 调整：语言列表中**简体中文排在最前面**；国旗改为按语言代码映射，避免重排语言后国旗错位，同时不影响制作人员名单界面的国旗。
+
+#### 已知问题与限制
+
+- **资源包 → 打开文件夹** 在 Android 上暂时无法打开系统文件管理器。资源包位于应用私有目录 `/data/user/0/io.github.maxwall.smb1r/files/resource_packs`，其他应用无权访问，系统只会弹出通用“选择应用”窗口。后续计划迁移到应用外部专属目录并直接调用系统 DocumentsUI。
+- **自定义关卡**：联网时可通过 Level Share Square 在线浏览和下载关卡；通过复制本地 `.lvl` 文件导入关卡在 Android 上暂不可行（原因同上，且目前没有文件选择器导入按钮）。
+- 在掌机上创建新资源包时界面会阻塞约 15～20 秒。
+- 仅在 Retroid Pocket Duo Lite（Android 15）上测试过，其他 Android 设备未经测试。
+- 清除应用数据或卸载前请自行备份存档；存档、设置和自定义关卡位于应用私有数据目录。
+
+#### 从源码构建 Android APK
+
+需要：Godot 4.6.1 及 Android 导出模板、JDK 17、Android SDK（含 build-tools）、Python 3，以及用于测试的 arm64-v8a Android 设备。
+
+仓库中的 `export_presets.cfg` 已清理：**Git 中不保存 keystore 路径或密码**。构建时通过环境变量提供签名信息（切勿提交到仓库）：
+
+```powershell
+$env:JAVA_HOME = "C:\path\to\jdk17"
+$env:ANDROID_HOME = "C:\path\to\android-sdk"
+$env:ANDROID_SDK_ROOT = $env:ANDROID_HOME
+$env:ANDROID_BUILD_TOOLS = "$env:ANDROID_HOME\build-tools\35.0.1"  # 可选，默认自动选最新版本
+
+$env:GODOT_ANDROID_KEYSTORE_RELEASE_PATH = "C:\path\to\smb1r-release.keystore"
+$env:GODOT_ANDROID_KEYSTORE_RELEASE_USER = "smb1r"
+$env:GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD = "your-password"
+
+# tools/finalize_apk.py 使用同一 keystore 和密码
+$env:SMB1R_KEYSTORE = $env:GODOT_ANDROID_KEYSTORE_RELEASE_PATH
+$env:SMB1R_KEY_ALIAS = $env:GODOT_ANDROID_KEYSTORE_RELEASE_USER
+$env:SMB1R_KEYSTORE_PASSWORD = $env:GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD
+
+# 导出
+& "C:\path\to\Godot_v4.6.1-stable_win64_console.exe" --headless --path . --export-release Android out\smb1r-android.apk
+
+# 去重 sparsepck 条目、assets 不压缩存储、zipalign 并使用 v2/v3 签名
+py -3 tools\finalize_apk.py out\smb1r-android.apk out\smb1r-android
+# 输出：out\smb1r-android-signed.apk
+```
+
+注意：
+
+- 请把发布 keystore 和密码备份在仓库之外。后续更新必须使用同一 keystore 签名，否则用户无法覆盖安装旧版本，也无法保留数据。
+- `tools/finalize_apk.py` 通过 `ANDROID_HOME` / `ANDROID_SDK_ROOT`（或 `ANDROID_BUILD_TOOLS`）定位 `zipalign` 和 `apksigner`，并从 `SMB1R_KEYSTORE`、`SMB1R_KEY_ALIAS`、`SMB1R_KEYSTORE_PASSWORD` 读取签名信息。
+
+### 原版桌面版下载
+
+#### Windows / Linux
+
+1. 打开上游项目的 Releases 页面
+2. 找到最新版本
+3. 下载对应系统的 `.zip`
+4. 解压并运行
+5. 开始游玩
+
+#### macOS（非官方）
+
+1. 前往 [macOS 仓库](https://github.com/yuriko-shimizu/Super-Mario-Bros.-Remastered-Public-Mac/releases)
+2. 注意：这是非官方移植版
+3. 找到最新版本
+4. 下载 `.zip` 文件
+5. 解压、拖入“应用程序”文件夹并运行
+6. 开始游玩
+
+### 从源码导入编辑
+
+1. 下载源码
+2. 下载 Godot 4.6.1
+3. 导入项目
+4. 开始编辑
+
+### 贡献与问题反馈
+
+欢迎提交修复或改进的 Pull Request。Bug 反馈请一个帖子只报告一个问题，并尽量写清楚复现方式和现象。原项目不接受功能建议类 Issue，仅接受 Bug 报告。
+
+### 系统要求
+
+请参考 Godot 引擎的最低与推荐硬件要求：
+
+- [最低要求](https://docs.godotengine.org/en/latest/about/system_requirements.html#desktop-or-laptop-pc-minimum)
+- [推荐要求](https://docs.godotengine.org/en/latest/about/system_requirements.html#id3)
+
+### 已知问题（原版引擎问题）
+
+- 与角落及镜头边界交互时物理表现异常
+- 开启 “Smooth Rendering” 时投影会抖动
+- 某些实体偶尔会抖动
+
+### 致谢与许可
+
+原项目由 JoeMama / JHDev2006 及贡献者制作，完整名单见 [credits.txt](credits.txt)。
+
+本项目采用 **GNU GPLv3** 许可，详见 [LICENSE](LICENSE)。修改后的 Android 移植版源码同样在本仓库中以 GPLv3 提供；Android 移植改动由 maxwall-0125 完成。
+
+本项目是非官方同人项目。Super Mario Bros. 及相关名称是任天堂的商标。本仓库及发布版本不包含 NES ROM 或任天堂原版素材，请自行准备合法获得的 ROM。
+
+---
+
+## English
+
+### Features
+
+- Super Mario Bros., Super Mario Bros.: The Lost Levels, Super Mario Bros. Special and All Night Nippon: Super Mario Bros. fully recreated from the ground up
+- Improved physics and level design
+- Resource Packs for customizing visuals and audio
+- Custom characters
+- Full level editor and custom level system
+- Level Share Square (LSS) partnered online level browsing and downloading
+- Fully open source
+- Portable mode on desktop by creating `portable.txt` next to the executable
+
+### Android Port (Retroid Pocket Duo Lite)
+
+This is an unofficial Android port built for the **Retroid Pocket Duo Lite** (Android 15, arm64-v8a). It has only been tested on that device; other Android devices are untested.
+
+#### Requirements
+
 - Retroid Pocket Duo Lite (Android 15) or a similar arm64-v8a Android device (untested).
-- An **original Super Mario Bros. (SMB1) NES ROM**, which is **not included**. The app checks the ROM hash during import and only accepts a valid vanilla SMB1 NES dump.
-- Internet access for Level Share Square (LSS) online level browsing/downloading.
+- An **original Super Mario Bros. (SMB1) NES ROM**, which is **not included**. The app verifies the ROM hash during import and only accepts a valid vanilla SMB1 NES ROM.
+- Internet access for Level Share Square (LSS) online level browsing and download.
 
-### Installation and first run
-1. Download the signed APK from the **Releases** page of this repository (for v24: `smb1r-android-v24.apk`).
+#### Installation and first run
+
+1. Download the signed APK from the **Releases** page of this repository (for v25: `smb1r-android-v25.apk`).
 2. Install it on the device. You may need to allow "Install unknown apps" for your file manager.
 3. Launch the app. On the ROM verification screen, either:
-   - tap **BROWSE FILES... / 选择文件...** and pick your `.nes` ROM, or
-   - put the `.nes` file in `Download`, `/sdcard/roms`, `/sdcard/SMB1R`, or the app's external files folder and restart the app to let it auto-import the ROM.
-4. To replace the ROM later, open **Settings → Data → Reverify ROM / 重新校验 ROM**. Existing saves are kept.
+   - tap **BROWSE FILES... / 选择文件...** and choose your `.nes` ROM, or
+   - place the `.nes` file in `Download`, `/sdcard/roms`, `/sdcard/SMB1R`, or the app's external files folder `/storage/emulated/0/Android/data/io.github.maxwall.smb1r/files/`, then restart the app for auto-import.
+4. To replace the ROM later, open **Settings → Data → Reverify ROM / 重新校验 ROM**. Existing saves are preserved.
 
-### Controls and display
-- Physical gamepad is supported; the default mapping is **A = Back, B = Confirm**.
-- The game runs on the single top screen of the Dual Screen handheld.
-- Under **Settings → Video**, use a 16:9 aspect ratio and enable the fullscreen option for full-screen play (the system status bar can otherwise remain visible).
-- The custom level editor has a touch-friendly handheld mode: on-screen buttons, gestures, and a "more tools" drawer.
+#### Controls and display
 
-### Changes in this port (through v24)
+- Physical gamepad is supported. Default mapping: **A = Back, B = Confirm**.
+- The game runs on the single **top screen** of the Dual Screen handheld.
+- Under **Settings → Video**, choose a 16:9 aspect ratio and enable the fullscreen option for full-screen play with the system status bar hidden.
+- The custom level editor includes a touch-friendly handheld mode: on-screen buttons, gestures, and a "more tools" drawer.
+
+#### Changes in this port (through v25)
+
 - Android port for Retroid Pocket Duo Lite: single top-screen display, physical gamepad support, and automatic ROM import with hash verification.
 - Simplified Chinese localization (`zh_cn`) with pixel-font fallback and spacing fixes for menus, disclaimer, and in-game settings. Gameplay HUD labels ("MARIO", "WORLD", "TIME") remain in English.
-- Controller mapping changed to A = Back, B = Confirm, plus a touch-tappable "Reset Key Bindings" row in controller settings.
+- Controller mapping changed to A = Back, B = Confirm, with a touch-tappable "Reset Key Bindings" row in controller settings.
 - Handheld touch UI for the custom level editor.
-- v24 fixes: creating a new resource pack now includes all font atlases, invalid font data safely falls back instead of squeezing HUD/UI text, and the resource pack list refreshes automatically after creation.
+- v24 fixes: creating a new resource pack now copies all font atlases (packed into the APK via `.txt` binary carriers); invalid fonts safely fall back to avoid squeezed HUD/UI text; the resource pack list refreshes automatically after creation.
+- v25 change: **Simplified Chinese is now the first option** in the language list; flags are looked up by locale code so reordering languages does not break flag icons or the Credits screen.
 
-### Known issues and limitations
-- **Resource Packs → Open Folder** currently does not open a file manager on Android. Resource packs are stored in the app's private storage (`/data/user/0/io.github.maxwall.smb1r/files/resource_packs`), which other apps cannot access; the OS only shows a generic app chooser. Planned fix: move resource packs to the app's external files directory and open the system DocumentsUI.
-- **Custom levels**: browsing and downloading levels from Level Share Square works when the network is available. Importing a local `.lvl` file by copying it into `custom_levels` is not currently practical on Android for the same private-storage reason as resource packs (and there is no file-picker import button).
+#### Known issues and limitations
+
+- **Resource Packs → Open Folder** currently cannot open a system file manager on Android. Resource packs live in app-private storage (`/data/user/0/io.github.maxwall.smb1r/files/resource_packs`), which other apps cannot access, so the OS only shows a generic app chooser. Planned fix: move resource packs to the app's external files directory and open system DocumentsUI directly.
+- **Custom levels**: Level Share Square online browsing/downloading works when network access is available. Importing a local `.lvl` file by copying it into `custom_levels` is not practical on Android yet for the same private-storage reason, and there is no file-picker import button.
 - Creating a new resource pack blocks the UI for roughly 15-20 seconds on device.
-- Android builds are unsigned/unverified on devices other than the tested Retroid Pocket Duo Lite.
-- Saves, settings, and custom levels stay in the app's private data directory; clearing app data or uninstalling removes them.
+- Only tested on a Retroid Pocket Duo Lite (Android 15); other Android devices are untested.
+- Back up your saves before clearing app data or uninstalling. Saves, settings, and custom levels are stored in the app's private data directory.
 
-### Building the Android APK
+#### Building the Android APK from source
 
-Requirements: Godot 4.6.1 with Android export templates, JDK 17, Android SDK (build-tools + platform tools), Python 3, and an arm64-v8a Android device for testing.
+Requirements: Godot 4.6.1 with Android export templates, JDK 17, Android SDK (including build-tools), Python 3, and an arm64-v8a Android device for testing.
 
-`export_presets.cfg` in this repository is sanitized: **no keystore path or password is stored in Git**. Supply signing credentials through environment variables when exporting/building locally (never commit them):
+`export_presets.cfg` in this repository is sanitized: **no keystore path or password is stored in Git**. Supply signing credentials through environment variables when building (never commit them):
 
 ```powershell
 $env:JAVA_HOME = "C:\path\to\jdk17"
@@ -94,55 +254,54 @@ py -3 tools\finalize_apk.py out\smb1r-android.apk out\smb1r-android
 ```
 
 Notes:
-- Keep your release keystore and its passwords backed up outside the repository. Future updates must be signed with the same keystore, otherwise users cannot install them over the previous version or keep their data.
-- `tools/finalize_apk.py` uses `ANDROID_HOME`/`ANDROID_SDK_ROOT` (or `ANDROID_BUILD_TOOLS`) to locate `zipalign` and `apksigner`, and reads signing credentials from `SMB1R_KEYSTORE`, `SMB1R_KEY_ALIAS`, and `SMB1R_KEYSTORE_PASSWORD`.
 
-## Downloading
+- Keep your release keystore and passwords backed up outside the repository. Future updates must be signed with the same keystore, otherwise users cannot install them over the previous version or keep their data.
+- `tools/finalize_apk.py` uses `ANDROID_HOME` / `ANDROID_SDK_ROOT` (or `ANDROID_BUILD_TOOLS`) to locate `zipalign` and `apksigner`, and reads signing credentials from `SMB1R_KEYSTORE`, `SMB1R_KEY_ALIAS`, and `SMB1R_KEYSTORE_PASSWORD`.
 
-### Windows/Linux
-1. Go to the 'Releases' page
+### Desktop Downloads (upstream)
+
+#### Windows / Linux
+
+1. Go to the upstream project's Releases page
 2. Look for the latest version
-3. Download the .zip for your OS
+3. Download the `.zip` for your OS
 4. Extract and run
 5. Enjoy!
 
-### macOS (Unofficial)
+#### macOS (Unofficial)
+
 1. Go to the [macOS repo](https://github.com/yuriko-shimizu/Super-Mario-Bros.-Remastered-Public-Mac/releases)
-2. (NOTE: THIS IS AN UNOFFICIAL FORK OF THE GAME)
+2. NOTE: THIS IS AN UNOFFICIAL FORK OF THE GAME
 3. Look for the latest version
-4. Download the .zip file
-5. Extract, drag into the 'Applictions' folder and run
+4. Download the `.zip` file
+5. Extract, drag into the "Applications" folder and run
 6. Enjoy!
 
-## Importing for editing
+### Importing for Editing
+
 1. Download the source
 2. Download Godot 4.6.1
 3. Import the project
 4. Enjoy!
 
-## Contributing
-You are more than welcome to contribute any fixes / improvements you'd like, simply open a pull request, and I'll review it ASAP!
+### Contributing and Issues
 
-## System Requirements
+Contributions and pull requests are welcome. When reporting an issue, keep it to one report per post and include as much reproduction detail as possible. The upstream project accepts bug reports only, not feature requests.
 
-Please refer to the Godot engine requirements for minimum and recommended hardware specifications.
+### System Requirements
 
-[Minimum Requirements](https://docs.godotengine.org/en/latest/about/system_requirements.html#desktop-or-laptop-pc-minimum)
+Please refer to the Godot engine requirements for minimum and recommended hardware specifications:
 
-[Recommended Requirements](https://docs.godotengine.org/en/latest/about/system_requirements.html#id3)
+- [Minimum Requirements](https://docs.godotengine.org/en/latest/about/system_requirements.html#desktop-or-laptop-pc-minimum)
+- [Recommended Requirements](https://docs.godotengine.org/en/latest/about/system_requirements.html#id3)
 
+### Known Issues (upstream engine issues)
 
-## Issues
-When opening an issue, please keep it to one report, per post, and try and be as helpful as possible, when telling us what has occured, so that its as easy to fix as possible.
-Please do not open issues, for feature requests, suggestions, or opinions. BUG REPORTS ONLY
-
-## Known Issues
-There are a couple known issues, mainly due to being built off of Godot, and these issues existing in the engine itself.
-- Physics are weird, when interacting with corners + the camera barrier
+- Physics are weird when interacting with corners and the camera barrier
 - Drop shadows jitter when playing with "Smooth Rendering"
-- Several entities jitter at times.
+- Several entities jitter at times
 
-## Credits and License
+### Credits and License
 
 Original project by JoeMama / JHDev2006 and contributors; see [credits.txt](credits.txt) for the full credits.
 
