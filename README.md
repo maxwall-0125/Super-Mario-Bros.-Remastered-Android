@@ -7,6 +7,8 @@
 >
 > This repository is an **unofficial Android port** of [JHDev2006/Super-Mario-Bros.-Remastered-Public](https://github.com/JHDev2006/Super-Mario-Bros.-Remastered-Public) (based on commit `7fe1ff7`), primarily targeting the **Retroid Pocket Duo Lite**. Licensed under GNU GPLv3. Not affiliated with or endorsed by Nintendo.
 
+<img width="1920" height="1080" alt="SMB1R 横屏介绍封面（浅色版）/ SMB1R landscape cover (light)" src="docs/images/smb1r-cover-light.png" />
+
 <img width="3840" height="2160" alt="SMB1R_BANNER_printable" src="https://github.com/user-attachments/assets/ed0e97a8-614a-44e2-b69f-2654fca6196c" />
 
 ### 美术 / Art by [@krystalphantasm.bsky.social](https://bsky.app/profile/krystalphantasm.bsky.social/post/3lvgmgvjeks2f)
