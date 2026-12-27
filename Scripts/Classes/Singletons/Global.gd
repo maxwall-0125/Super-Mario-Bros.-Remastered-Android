@@ -720,16 +720,16 @@ func load_default_translations() -> void:
 
 func create_translation_from_json(locale := "") -> void:
 	var locale_json := {}
-	for resource_pack in Settings.file.visuals.resource_packs:
-		var path = $ResourceSetterNew.get_resource_pack_path("res://Assets/Locale/" + locale + ".json", resource_pack)
-		var file_json = JSONParser.parse_to_dict(path)
-		for i in file_json.keys():
-			var value = file_json[i]
-			if value is Dictionary:
-				value = $ResourceSetterNew.get_variation_json(value).source
-			value = remove_cryllic_characters(value)
-			if locale_json.has(i) == false:
-				locale_json[i] = value.to_upper()
+	# Always use the UI strings shipped in the APK. Old resource packs created from
+	# earlier builds may contain a stale Assets/Locale copy that would override fixes.
+	var path := "res://Assets/Locale/" + locale + ".json"
+	var file_json = JSONParser.parse_to_dict(path)
+	for i in file_json.keys():
+		var value = file_json[i]
+		if value is Dictionary:
+			value = $ResourceSetterNew.get_variation_json(value).source
+		value = remove_cryllic_characters(value)
+		locale_json[i] = value.to_upper()
 	var trans = Translation.new()
 	trans.locale = locale
 	for i in locale_json.keys():

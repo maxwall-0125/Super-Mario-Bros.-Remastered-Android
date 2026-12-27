@@ -37,7 +37,7 @@ func _is_zh() -> bool:
 # scene instead of the locale JSONs, so they are swapped here at runtime).
 func localize_zh() -> void:
 	var default_text := $BG/Border/MarginContainer/DefaultText
-	%SelectRom.text = "选择文件..."
+	%SelectRom.text = "选择文件"
 	default_text.get_node("Label").text = "需要验证！"
 	default_text.get_node("Label2").text = "请提供原版《超级马力欧兄弟》ROM：在文件中选择该 ROM，或将 ROM 文件拖到游戏窗口上。"
 	default_text.get_node("Error").text = "无效的 ROM 文件头！\n\n你确定这是原版 SMB1 的 ROM 吗？"
@@ -91,9 +91,9 @@ func setup_android() -> void:
 	var instructions := $BG/Border/MarginContainer/DefaultText/Label2
 	if instructions:
 		if _is_zh():
-			instructions.text = "请提供原版《超级马力欧兄弟》ROM。\n\n把任意 .nes ROM 放入 Download 文件夹（或 /sdcard/roms），重启游戏即可自动导入；也可以点击“选择文件...”手动选取。"
+			instructions.text = "请提供原版 SMB1 ROM。\n\n把 .nes 放进下载文件夹，\n重启游戏即可自动导入；\n也可点下方按钮手动选择。"
 		else:
-			instructions.text = "PLEASE PROVIDE A VANILLA ROM FILE FOR \"SUPER MARIO BROS.\"\n\nPUT ANY .nes ROM INTO THE DOWNLOAD FOLDER (OR /sdcard/roms) AND RESTART THE GAME TO AUTO IMPORT, OR TAP BROWSE FILES TO PICK IT MANUALLY."
+			instructions.text = "PLEASE PROVIDE A VANILLA SMB1 ROM.\n\nPUT A .nes FILE IN THE DOWNLOAD FOLDER,\nRESTART THE GAME TO AUTO IMPORT,\nOR TAP \"BROWSE FILES...\" TO PICK IT MANUALLY."
 	if Engine.has_singleton("GodotFilePicker"):
 		android_picker = Engine.get_singleton("GodotFilePicker")
 		android_picker.connect("file_picked", Callable(self, "_on_android_file_picked"))

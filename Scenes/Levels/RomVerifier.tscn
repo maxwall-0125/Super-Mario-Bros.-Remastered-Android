@@ -213,6 +213,7 @@ offset_right = -4.800003
 offset_bottom = -0.040000916
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_constants/line_spacing = 1
 text = "PLEASE PROVIDE A VANILLA ROM FILE FOR \"SUPER MARIO BROS.\" BY SELECTING THE ROM IN YOUR FILES OR DRAGGING THE ROM FILE OVER THE GAME WINDOW."
 horizontal_alignment = 1
 vertical_alignment = 1
