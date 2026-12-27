@@ -13,7 +13,7 @@
 
 ### 上游原版下载 / Upstream downloads: https://github.com/JHDev2006/Super-Mario-Bros.-Remastered-Public/releases
 
-### Android 移植版下载 / Android port downloads: 本仓库 Releases 页面 / [Releases](../../releases)（最新 v25：`smb1r-android-v25.apk`）
+### Android 移植版下载 / Android port downloads: 本仓库 Releases 页面 / [Releases](../../releases)（最新 v27：`smb1r-android-v27.apk`）
 
 **必须自备原版《超级马力欧兄弟》（SMB1）NES ROM 才能游玩，仓库不包含 ROM 或原版任天堂素材。**
 
@@ -50,7 +50,7 @@ This project is not a replacement for the original Super Mario Bros. games. Supe
 
 #### 安装与首次运行
 
-1. 从本仓库 **Releases** 页面下载已签名的 APK（v25 文件名：`smb1r-android-v25.apk`）。
+1. 从本仓库 **Releases** 页面下载已签名的 APK（v27 文件名：`smb1r-android-v27.apk`）。
 2. 安装到掌机；如系统提示，请允许当前文件管理器“安装未知应用”。
 3. 启动应用，在 ROM 校验界面选择其一：
    - 点击 **选择文件... / BROWSE FILES...**，手动选择你的 `.nes` ROM；或
@@ -64,7 +64,7 @@ This project is not a replacement for the original Super Mario Bros. games. Supe
 - 在 **设置 → 视频** 中选择 16:9 分辨率并开启全屏选项，可获得全屏显示并隐藏系统状态栏。
 - 自定义关卡编辑器提供掌机触屏模式：屏幕常驻按钮、手势操作和“更多工具”抽屉。
 
-#### 移植版改动（截至 v25）
+#### 移植版改动（截至 v27）
 
 - 面向 Retroid Pocket Duo Lite 的 Android 移植：上屏单屏显示、实体手柄支持、ROM 自动导入与哈希校验。
 - 简体中文本地化（`zh_cn`），补充像素中文字体回退并修复菜单、免责声明、游戏内设置等处的字间距问题。游戏 HUD 中的 “MARIO / WORLD / TIME” 保持原版英文。
@@ -72,6 +72,7 @@ This project is not a replacement for the original Super Mario Bros. games. Supe
 - 自定义关卡编辑器增加掌机触屏 UI。
 - v24 修复：创建新资源包时完整复制字体贴图（通过 `.txt` 二进制载体打进 APK）；无效字体自动回退，避免 HUD/UI 文字挤压；创建完成后自动刷新资源包列表。
 - v25 调整：语言列表中**简体中文排在最前面**；国旗改为按语言代码映射，避免重排语言后国旗错位，同时不影响制作人员名单界面的国旗。
+- v27 调整：桌面图标改为独立 Android 自适应图标，问号砖块缩至画布中央约 64%，四角四个黑点完整显示，修复 v25 桌面图标被放大裁切的问题。
 
 #### 已知问题与限制
 
@@ -193,7 +194,7 @@ This is an unofficial Android port built for the **Retroid Pocket Duo Lite** (An
 
 #### Installation and first run
 
-1. Download the signed APK from the **Releases** page of this repository (for v25: `smb1r-android-v25.apk`).
+1. Download the signed APK from the **Releases** page of this repository (for v27: `smb1r-android-v27.apk`).
 2. Install it on the device. You may need to allow "Install unknown apps" for your file manager.
 3. Launch the app. On the ROM verification screen, either:
    - tap **BROWSE FILES... / 选择文件...** and choose your `.nes` ROM, or
@@ -207,7 +208,7 @@ This is an unofficial Android port built for the **Retroid Pocket Duo Lite** (An
 - Under **Settings → Video**, choose a 16:9 aspect ratio and enable the fullscreen option for full-screen play with the system status bar hidden.
 - The custom level editor includes a touch-friendly handheld mode: on-screen buttons, gestures, and a "more tools" drawer.
 
-#### Changes in this port (through v25)
+#### Changes in this port (through v27)
 
 - Android port for Retroid Pocket Duo Lite: single top-screen display, physical gamepad support, and automatic ROM import with hash verification.
 - Simplified Chinese localization (`zh_cn`) with pixel-font fallback and spacing fixes for menus, disclaimer, and in-game settings. Gameplay HUD labels ("MARIO", "WORLD", "TIME") remain in English.
@@ -215,6 +216,7 @@ This is an unofficial Android port built for the **Retroid Pocket Duo Lite** (An
 - Handheld touch UI for the custom level editor.
 - v24 fixes: creating a new resource pack now copies all font atlases (packed into the APK via `.txt` binary carriers); invalid fonts safely fall back to avoid squeezed HUD/UI text; the resource pack list refreshes automatically after creation.
 - v25 change: **Simplified Chinese is now the first option** in the language list; flags are looked up by locale code so reordering languages does not break flag icons or the Credits screen.
+- v27 change: launcher icon now uses dedicated Android adaptive icon assets with the question block scaled to about 64% of the canvas, keeping all four black corner dots visible instead of being cropped by the launcher mask.
 
 #### Known issues and limitations
 
