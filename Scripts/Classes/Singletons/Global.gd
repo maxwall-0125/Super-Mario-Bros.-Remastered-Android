@@ -45,7 +45,32 @@ var current_level: Level = null
 
 var second_quest := false
 var extra_worlds_win := false
-const lang_codes := ["en", "fr", "es", "de", "it", "pt_br", "pl", "tr", "ru", "jp", "fil", "id", "gal", "zh_cn"]
+const lang_codes := ["zh_cn", "en", "fr", "es", "de", "it", "pt_br", "pl", "tr", "ru", "jp", "fil", "id", "gal"]
+
+# LocaleFlags.png is a fixed-order 16px flag strip and is also sliced by column in the Credits
+# scene, so flag positions must be looked up by locale code instead of lang_codes order.
+const lang_flag_x := {
+	"en": 0,
+	"fr": 16,
+	"es": 32,
+	"de": 48,
+	"it": 64,
+	"pt_br": 80,
+	"pl": 96,
+	"tr": 112,
+	"ru": 128,
+	"jp": 144,
+	"fil": 160,
+	"id": 176,
+	"gal": 192,
+	"zh_cn": 208,
+}
+
+func get_lang_flag_x(locale := "") -> float:
+	var code := String(locale).to_lower()
+	if code == "zh":
+		code = "zh_cn"
+	return float(lang_flag_x.get(code, 0))
 
 var config_path : String = get_config_path()
 

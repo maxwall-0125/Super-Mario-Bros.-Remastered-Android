@@ -52,9 +52,10 @@ func hud_style_changed(new_value := 0) -> void:
 	Settings.file.video.hud_size = new_value
 
 func language_changed(new_value := 0) -> void:
-	TranslationServer.set_locale(Global.lang_codes[new_value])
-	Settings.file.game.lang = Global.lang_codes[new_value]
-	%Flag.region_rect.position.x = new_value * 16
+	var locale: String = Global.lang_codes[new_value]
+	TranslationServer.set_locale(locale)
+	Settings.file.game.lang = locale
+	%Flag.region_rect.position.x = Global.get_lang_flag_x(locale)
 
 func frame_limit_changed(new_value := 0) -> void: 
 	
